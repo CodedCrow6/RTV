@@ -1,0 +1,55 @@
+GDRE Tools v2.5.0-beta.5
+Windows 10.0.19045, NVIDIA GeForce 940MX, vulkan
+Opening file: C:/Users/Raven/Documents/Road to Vostok Demo/RTV.pck
+WARNING: Duplicate IDs found in cache:
+  uid://bcwiclvxm0kwm -> res://Scripts/Profiler.gd
+    Replacing with: res://Scripts/Debug.gd
+  uid://cekly3ahctc2l -> res://UI/Debug.tscn
+    Replacing with: res://UI/Profiler.tscn
+   at: GDRESettings::load_pack_uid_cache (modules\gdsdecomp\utility\gdre_settings.cpp:1999)
+Loaded 6562 imported files
+Detected Engine Version: 4.6.1
+Detected Bytecode Revision: 4.5.0-stable (ebc36a7)
+Verified 13380 files, no errors detected!
+setting "Use scene view by default" set to true
+setting "Delete auto-converted files" set to true
+setting "Write NuGet package references" set to true
+setting "Create additional projects for project references" set to true
+setting "Remove generated Json context body" set to false
+setting "Force lossless images" set to false
+setting "Ignore missing dependencies" set to false
+setting "Use scene view by default" set to false
+setting "Use scene view by default" set to true
+setting "Use scene view by default" set to false
+setting "Use scene view by default" set to true
+setting "Download plugins" set to false
+Extracted 13380 files, no errors detected!
+
+Exporting scenes...
+*** Exporting 33 scenes took 26.51s
+
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     137
+Failed scripts:                         0
+Imported resources for export session:  6562
+Successfully converted:                 6562
+Lossy:                                  1738
+Rewrote metadata:                       3883
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.6.1 to edit the project.
+
+*******************************************************************************
+

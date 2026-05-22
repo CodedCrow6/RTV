@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ddljfleo6bkgk"]
+
+[ext_resource type="PackedScene" uid="uid://ceq162j8ti7ws" path="res://Modular/Doors/Door_Metal_R.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://b8d0546ccx20p" path="res://Modular/Doors/Door_Metal_L.tscn" id="2"]
+
+[node name="Door_Wood_Double" type="Node3D" unique_id=253230548]
+
+[node name="Door_Metal_R" parent="." unique_id=127490366 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Door_Metal_L" parent="." unique_id=2146840294 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)

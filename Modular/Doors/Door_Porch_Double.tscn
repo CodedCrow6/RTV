@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bq2df6nxyaxum"]
+
+[ext_resource type="PackedScene" uid="uid://biiepqw1o3lyj" path="res://Modular/Doors/Door_Porch_R.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://0kacinqmw5ja" path="res://Modular/Doors/Door_Porch_L.tscn" id="2"]
+
+[node name="Door_Porch_Double" type="Node3D" unique_id=1310942075]
+
+[node name="Door_Porch_R" parent="." unique_id=1005175476 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Door_Porch_L" parent="." unique_id=1958143100 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)

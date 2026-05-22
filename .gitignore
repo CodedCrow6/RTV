@@ -1,0 +1,27 @@
+# Godot 4+ specific ignores
+.godot/
+*.import
+*.godot
+*.uid
+/android/
+/assets/
+/flattend_context_files/
+/.assets/
+/.autoconverted/
+/Editor/
+/Environment/
+/Assets/
+/Audio/
+/Fonts/
+
+# Asset Ignores
+
+*.fbx
+*.glb
+*.png
+*.jpg
+*.tga
+*.obj
+*.mtl
+*.anim
+*.mesh

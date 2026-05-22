@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bu1hkmp4niyuf"]
+
+[ext_resource type="Texture2D" uid="uid://o2511atccoeb" path="res://Modular/Decals/Files/TX_Decal_Hearts.png" id="1"]
+
+[node name="Decal_Hearts" type="Decal" unique_id=1824730116]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+size = Vector3(2, 0.1, 2)
+texture_albedo = ExtResource("1")
+distance_fade_enabled = true
+cull_mask = 1

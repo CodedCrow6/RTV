@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c5apdvth12pot"]
+
+[ext_resource type="Material" uid="uid://olhgrfjv6r2e" path="res://Effects/Emitters/Muzzle_Flash.tres" id="1"]
+[ext_resource type="Material" uid="uid://doxqrxllgikmq" path="res://Effects/Files/MT_Muzzle_Flash.tres" id="2"]
+[ext_resource type="Script" uid="uid://b3nsaevtg2goj" path="res://Scripts/ParticleInstance.gd" id="3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_33yag"]
+material = ExtResource("2")
+size = Vector2(0.05, 0.05)
+
+[node name="Muzzle_Flash" type="GPUParticles3D" unique_id=1129711583]
+layers = 2
+cast_shadow = 0
+emitting = false
+amount = 2
+one_shot = true
+local_coords = true
+process_material = ExtResource("1")
+draw_pass_1 = SubResource("QuadMesh_33yag")
+script = ExtResource("3")
+duration = 0.05

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cq1nkcqg1hvm7"]
+
+[ext_resource type="Material" uid="uid://7qv5y0r8y3r6" path="res://Items/Ammo/Cartridges/Files/MT_Cartridge_Shotgun.tres" id="1"]
+[ext_resource type="Material" uid="uid://d1t2uhln1hd3k" path="res://Effects/Emitters/Eject_Shell.tres" id="2"]
+[ext_resource type="ArrayMesh" uid="uid://dcvfiaev7ql8x" path="res://Items/Ammo/Cartridges/Files/MS_Casing_Shotgun.obj" id="3"]
+[ext_resource type="Script" uid="uid://b3nsaevtg2goj" path="res://Scripts/ParticleInstance.gd" id="4"]
+
+[node name="Casing_Shotgun" type="GPUParticles3D" unique_id=1672415859]
+process_mode = 3
+layers = 2
+material_override = ExtResource("1")
+cast_shadow = 0
+emitting = false
+amount = 1
+one_shot = true
+fixed_fps = 60
+local_coords = true
+process_material = ExtResource("2")
+draw_pass_1 = ExtResource("3")
+script = ExtResource("4")

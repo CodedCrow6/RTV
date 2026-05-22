@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://di3u20104f5le"]
+
+[ext_resource type="PackedScene" uid="uid://rqfrgonqfcim" path="res://Modular/Doors/Door_Wood_R.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://b0fuymw78hm5q" path="res://Modular/Doors/Door_Wood_L.tscn" id="2"]
+
+[node name="Door_Wood_Double" type="Node3D" unique_id=1578339093]
+
+[node name="Door_Wood_R" parent="." unique_id=1104869058 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Door_Wood_L" parent="." unique_id=356807193 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)

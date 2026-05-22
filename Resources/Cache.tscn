@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bnpg0t3r6jpul"]
+
+[ext_resource type="Script" uid="uid://diub71weudaxk" path="res://Scripts/Cache.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dt1jvy8mgeq3s" path="res://Modular/Textures/TX_Flashlight.png" id="2"]
+[ext_resource type="Material" uid="uid://olhgrfjv6r2e" path="res://Effects/Emitters/Muzzle_Flash.tres" id="3"]
+[ext_resource type="Material" uid="uid://doxqrxllgikmq" path="res://Effects/Files/MT_Muzzle_Flash.tres" id="4"]
+[ext_resource type="Material" uid="uid://cv8snjgw10fvi" path="res://Effects/Emitters/Muzzle_Smoke.tres" id="5"]
+[ext_resource type="Material" uid="uid://6hbvahyvaiy4" path="res://Effects/Files/MT_Muzzle_Smoke.tres" id="6"]
+[ext_resource type="Material" uid="uid://c7adcvqhdo4hr" path="res://Effects/Emitters/Explosion.tres" id="7"]
+[ext_resource type="Material" uid="uid://c8vaivedw5bbc" path="res://Effects/Files/MT_Explosion.tres" id="8"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_33yag"]
+material = ExtResource("4")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="QuadMesh" id="QuadMesh_tlq14"]
+material = ExtResource("6")
+
+[sub_resource type="QuadMesh" id="QuadMesh_hs27l"]
+material = ExtResource("8")
+size = Vector2(4, 4)
+
+[node name="Cache" type="Node3D" unique_id=1611238218]
+script = ExtResource("1")
+
+[node name="Lights" type="Node3D" parent="." unique_id=2015795060]
+
+[node name="Omni" type="OmniLight3D" parent="Lights" unique_id=1708738431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Spot" type="SpotLight3D" parent="Lights" unique_id=331958766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+shadow_enabled = true
+spot_range = 10.0
+
+[node name="Flashlight" type="SpotLight3D" parent="Lights" unique_id=959006100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+light_energy = 0.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_projector = ExtResource("2")
+light_cull_mask = 4294966273
+shadow_enabled = true
+shadow_opacity = 0.0
+distance_fade_shadow = 0.0
+spot_range = 50.0
+spot_angle = 25.0
+spot_angle_attenuation = 2.5
+
+[node name="Particles" type="Node3D" parent="." unique_id=1131889252]
+
+[node name="Muzzle_Flash" type="GPUParticles3D" parent="Particles" unique_id=1998296736]
+layers = 2
+cast_shadow = 0
+emitting = false
+amount = 2
+local_coords = true
+process_material = ExtResource("3")
+draw_pass_1 = SubResource("QuadMesh_33yag")
+
+[node name="Muzzle_Smoke" type="GPUParticles3D" parent="Particles" unique_id=933787905]
+layers = 2
+cast_shadow = 0
+emitting = false
+amount = 2
+fixed_fps = 60
+process_material = ExtResource("5")
+draw_pass_1 = SubResource("QuadMesh_tlq14")
+
+[node name="Explosion" type="GPUParticles3D" parent="Particles" unique_id=87816120]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 4.0
+speed_scale = 4.0
+explosiveness = 1.0
+fixed_fps = 60
+local_coords = true
+process_material = ExtResource("7")
+draw_pass_1 = SubResource("QuadMesh_hs27l")
+
+[node name="Raycaster" type="Node3D" parent="." unique_id=740010471]
+
+[node name="Raycast" type="RayCast3D" parent="Raycaster" unique_id=1315125356]
+transform = Transform3D(1, 0, 0, 0, 1, -5.96046e-08, 0, 5.96046e-08, 1, 0, 0.012, 0.12)
+target_position = Vector3(0, 0, 100)
+collision_mask = 25

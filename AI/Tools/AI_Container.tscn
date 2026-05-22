@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d1jwct7kwvat2"]
+
+[ext_resource type="Script" uid="uid://bayspollu1snj" path="res://Scripts/LootContainer.gd" id="1"]
+[ext_resource type="Resource" uid="uid://32l5eq5slgj6" path="res://Audio/Containers/Container_Corpse.tres" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfdn2"]
+size = Vector3(0.4, 0.6, 0.3)
+
+[node name="AI_Container" type="Node3D" unique_id=699732925]
+script = ExtResource("1")
+containerName = "Corpse"
+audioEvent = ExtResource("2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1943689708 groups=["Interactable"]]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=807851869]
+transform = Transform3D(1, 1.02673e-12, -4.10694e-12, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_cfdn2")

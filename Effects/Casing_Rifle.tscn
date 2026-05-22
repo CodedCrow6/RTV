@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://xbjayvdqst3n"]
+
+[ext_resource type="Material" uid="uid://dlki2cin3hfhe" path="res://Items/Ammo/Cartridges/Files/MT_Cartridge_Rifle.tres" id="1"]
+[ext_resource type="Material" uid="uid://c5ae3axh4s0l0" path="res://Effects/Emitters/Eject.tres" id="2"]
+[ext_resource type="ArrayMesh" uid="uid://bma17c623bka" path="res://Items/Ammo/Cartridges/Files/MS_Casing_Rifle.obj" id="3"]
+[ext_resource type="Script" uid="uid://b3nsaevtg2goj" path="res://Scripts/ParticleInstance.gd" id="4"]
+
+[node name="Casing_Rifle" type="GPUParticles3D" unique_id=370466128]
+process_mode = 3
+layers = 2
+material_override = ExtResource("1")
+cast_shadow = 0
+emitting = false
+amount = 1
+one_shot = true
+fixed_fps = 60
+local_coords = true
+process_material = ExtResource("2")
+draw_pass_1 = ExtResource("3")
+script = ExtResource("4")

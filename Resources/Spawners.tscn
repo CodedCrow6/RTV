@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b3es4leln7bjd"]
+
+[ext_resource type="Script" uid="uid://2cyit06242es" path="res://Scripts/Spawner.gd" id="1"]
+[ext_resource type="Resource" uid="uid://4pp717yygvs3" path="res://Nature/Data/Rocks.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dxxq1qtkc0jlj" path="res://Nature/Data/Logs.tres" id="3"]
+[ext_resource type="Resource" uid="uid://celfy67heve6g" path="res://Nature/Data/Stumps.tres" id="4"]
+[ext_resource type="Resource" uid="uid://ckp8ymt61y81i" path="res://Nature/Data/Stones.tres" id="5"]
+[ext_resource type="Resource" uid="uid://cmla8mavbyvgi" path="res://Nature/Data/Sticks.tres" id="6"]
+[ext_resource type="Resource" uid="uid://d4gv6a7fmsulp" path="res://Nature/Data/Grass.tres" id="7"]
+[ext_resource type="Resource" uid="uid://bdgki871mxpe6" path="res://Nature/Data/Trees.tres" id="8"]
+
+[node name="Spawners" type="Node3D" unique_id=971156681]
+
+[node name="Rocks" type="Node3D" parent="." unique_id=782020544]
+script = ExtResource("1")
+data = ExtResource("2")
+
+[node name="Logs" type="Node3D" parent="." unique_id=1485048268]
+script = ExtResource("1")
+data = ExtResource("3")
+
+[node name="Stumps" type="Node3D" parent="." unique_id=746614111]
+script = ExtResource("1")
+data = ExtResource("4")
+
+[node name="Stones" type="Node3D" parent="." unique_id=280812483]
+script = ExtResource("1")
+data = ExtResource("5")
+
+[node name="Sticks" type="Node3D" parent="." unique_id=1397025469]
+script = ExtResource("1")
+data = ExtResource("6")
+
+[node name="Grass" type="Node3D" parent="." unique_id=1217398759]
+script = ExtResource("1")
+data = ExtResource("7")
+
+[node name="Trees" type="Node3D" parent="." unique_id=848204607]
+script = ExtResource("1")
+data = ExtResource("8")

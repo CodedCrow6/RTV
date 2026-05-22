@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cko0ejs0mnwwu"]
+
+[ext_resource type="Script" uid="uid://cflp7xicy38h6" path="res://Scripts/AIPoint.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bvurvccera8lv" path="res://Fonts/Lora-Medium.ttf" id="2"]
+[ext_resource type="Script" uid="uid://b5lrispgvgmyx" path="res://Scripts/Area.gd" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k0i38"]
+size = Vector3(0.01, 2, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jb40u"]
+shading_mode = 0
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yuuyg"]
+size = Vector3(0.01, 0.01, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ukanb"]
+shading_mode = 0
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vm3ki"]
+
+[node name="AI_CP" type="Node3D" unique_id=1401352107 groups=["AI_CP"]]
+script = ExtResource("1")
+
+[node name="Label" type="Label3D" parent="." unique_id=794184777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+pixel_size = 0.01
+billboard = 1
+modulate = Color(1, 1, 0, 1)
+text = "AI_CP"
+font = ExtResource("2")
+
+[node name="Location" type="CSGMesh3D" parent="." unique_id=2118627036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+layers = 512
+cast_shadow = 0
+mesh = SubResource("BoxMesh_k0i38")
+material = SubResource("StandardMaterial3D_jb40u")
+
+[node name="Direction" type="CSGMesh3D" parent="." unique_id=1972872174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+layers = 512
+cast_shadow = 0
+mesh = SubResource("BoxMesh_yuuyg")
+material = SubResource("StandardMaterial3D_ukanb")
+
+[node name="Area" type="Area3D" parent="." unique_id=1058837391]
+collision_layer = 32768
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+type = "Point"
+
+[node name="Collision" type="CollisionShape3D" parent="Area" unique_id=1686718613]
+shape = SubResource("BoxShape3D_vm3ki")

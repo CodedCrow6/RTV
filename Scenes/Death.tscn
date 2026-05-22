@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://bb2stopmtltn0"]
+
+[ext_resource type="Theme" uid="uid://bropuksxsvs0g" path="res://UI/Themes/Theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://2sedhgy5aawj" path="res://Scripts/Death.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://c46mwbnmao5q5" path="res://Audio/Music/Road_to_Vostok_OST_Far.mp3" id="3"]
+[ext_resource type="Material" uid="uid://cv8raxpmbb48a" path="res://UI/Effects/MT_Menu.tres" id="4"]
+[ext_resource type="Texture2D" uid="uid://b8qehehfo6ee4" path="res://Editor/RTV_Dynamic.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cyhb0f74fob3r" path="res://UI/Sprites/Icon_Skull_Red.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://cvq1k0adg3oti" path="res://Editor/RTV_Logo.png" id="7"]
+
+[node name="Death" type="Control" unique_id=152261260]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1526276745]
+stream = ExtResource("3")
+volume_db = -10.0
+autoplay = true
+
+[node name="Screen" type="Control" parent="." unique_id=1165905115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Screen" unique_id=93020325]
+material = ExtResource("4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="Main" type="Control" parent="." unique_id=1152859996]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Permadeath" type="Sprite2D" parent="Main" unique_id=2029536783]
+modulate = Color(0.25098, 0.25098, 0.25098, 1)
+self_modulate = Color(1, 1, 1, 0.501961)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+
+[node name="Logo" type="Sprite2D" parent="Main" unique_id=859385056]
+position = Vector2(-0.2, -110)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7")
+
+[node name="Hint" type="Label" parent="Main" unique_id=1234347869]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -55.0
+offset_right = 128.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 20
+text = "Character died"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="GridContainer" parent="Main" unique_id=1538888717]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_right = 160.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="Load" type="Button" parent="Main/Buttons" unique_id=1117002096]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Load game"
+
+[node name="Menu" type="Button" parent="Main/Buttons" unique_id=2017574782]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Main Menu
+"
+
+[node name="Quit" type="Button" parent="Main/Buttons" unique_id=246735259]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Quit
+"
+
+[node name="Blocker" type="Panel" parent="." unique_id=1219405815]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Main/Buttons/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="Main/Buttons/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Main/Buttons/Quit" to="." method="_on_quit_pressed"]

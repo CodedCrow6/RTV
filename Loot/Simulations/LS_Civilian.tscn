@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c0fel2ag7ell"]
+
+[ext_resource type="Script" uid="uid://d05ujr6r045lr" path="res://Scripts/LootSimulation.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bvurvccera8lv" path="res://Fonts/Lora-Medium.ttf" id="2"]
+
+[node name="LS_Civilian" type="Node3D" unique_id=1529595385]
+script = ExtResource("1")
+civilian = true
+
+[node name="Label" type="Label3D" parent="." unique_id=10457625]
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0, 1, 0, 1)
+text = "LS_CIVILIAN"
+font = ExtResource("2")

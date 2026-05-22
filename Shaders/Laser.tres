@@ -1,0 +1,115 @@
+[gd_resource type="VisualShader" format=3 uid="uid://b0b5pdiyaesmu"]
+
+[ext_resource type="Texture2D" uid="uid://bjdiix1xq8k01" path="res://Items/Attachments/Common/Lasers/Files/TX_Laser_Noise.png" id="1"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_ba37y"]
+parameter_name = "Intensity"
+hint = 2
+max = 10000.0
+step = 1.0
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_66o3a"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_jnvej"]
+texture = ExtResource("1")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_n13ew"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_4p0g3"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_gyuiv"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_jxmkg"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_8eb2i"]
+input_name = "view"
+
+[sub_resource type="VisualShaderNodeTransformVecMult" id="VisualShaderNodeTransformVecMult_v5ya4"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_rbj6r"]
+input_name = "inv_view_matrix"
+
+[sub_resource type="VisualShaderNodeSwitch" id="VisualShaderNodeSwitch_twn40"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_nqh1q"]
+constant = 0.01
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_21sqh"]
+parameter_name = "Scatter"
+
+[sub_resource type="ImageTexture" id="ImageTexture_5wyot"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_611tp"]
+source = 5
+texture = SubResource("ImageTexture_5wyot")
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_2wnx2"]
+parameter_name = "Alpha"
+texture_type = 1
+color_default = 1
+texture_filter = 6
+texture_repeat = 2
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_0tjvi"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_enly4"]
+parameter_name = "Opacity"
+hint = 2
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_ydpcm"]
+parameter_name = "Color"
+default_value_enabled = true
+
+[resource]
+modes/cull = 2
+modes/specular = 2
+flags/unshaded = true
+flags/shadows_disabled = true
+flags/fog_disabled = true
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_611tp")
+nodes/fragment/4/position = Vector2(-1520, -260)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture2DParameter_2wnx2")
+nodes/fragment/5/position = Vector2(-1860, -400)
+nodes/fragment/7/node = SubResource("VisualShaderNodeVectorOp_0tjvi")
+nodes/fragment/7/position = Vector2(-1200, -400)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatParameter_enly4")
+nodes/fragment/8/position = Vector2(-1520, -600)
+nodes/fragment/9/node = SubResource("VisualShaderNodeColorParameter_ydpcm")
+nodes/fragment/9/position = Vector2(-1200, 1060)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatParameter_ba37y")
+nodes/fragment/11/position = Vector2(-1200, 720)
+nodes/fragment/12/node = SubResource("VisualShaderNodeVectorOp_66o3a")
+nodes/fragment/12/position = Vector2(-720, 820)
+nodes/fragment/13/node = SubResource("VisualShaderNodeTexture_jnvej")
+nodes/fragment/13/position = Vector2(-1520, 160)
+nodes/fragment/14/node = SubResource("VisualShaderNodeInput_n13ew")
+nodes/fragment/14/position = Vector2(-2380, 440)
+nodes/fragment/15/node = SubResource("VisualShaderNodeFloatOp_4p0g3")
+nodes/fragment/15/position = Vector2(-2020, 320)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatOp_gyuiv")
+nodes/fragment/17/position = Vector2(-1080, 140)
+nodes/fragment/18/node = SubResource("VisualShaderNodeUVFunc_jxmkg")
+nodes/fragment/18/position = Vector2(-1780, 260)
+nodes/fragment/24/node = SubResource("VisualShaderNodeInput_8eb2i")
+nodes/fragment/24/position = Vector2(-2380, 200)
+nodes/fragment/25/node = SubResource("VisualShaderNodeTransformVecMult_v5ya4")
+nodes/fragment/25/position = Vector2(-2060, 120)
+nodes/fragment/26/node = SubResource("VisualShaderNodeInput_rbj6r")
+nodes/fragment/26/position = Vector2(-2360, 100)
+nodes/fragment/28/node = SubResource("VisualShaderNodeSwitch_twn40")
+nodes/fragment/28/position = Vector2(-580, -80)
+nodes/fragment/29/node = SubResource("VisualShaderNodeFloatConstant_nqh1q")
+nodes/fragment/29/position = Vector2(-2300, 340)
+nodes/fragment/30/node = SubResource("VisualShaderNodeBooleanParameter_21sqh")
+nodes/fragment/30/position = Vector2(-1580, -20)
+nodes/fragment/connections = PackedInt32Array(5, 0, 4, 2, 8, 0, 7, 0, 4, 0, 7, 1, 11, 0, 12, 0, 9, 0, 12, 1, 14, 0, 15, 1, 18, 0, 13, 0, 26, 0, 25, 0, 24, 0, 25, 1, 25, 0, 18, 0, 15, 0, 18, 2, 29, 0, 15, 0, 7, 0, 28, 2, 7, 0, 17, 0, 13, 0, 17, 1, 17, 0, 28, 1, 30, 0, 28, 0, 12, 0, 0, 0, 28, 0, 0, 1)

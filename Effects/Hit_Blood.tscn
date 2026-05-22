@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cnhfxmkw0gjij"]
+
+[ext_resource type="Script" uid="uid://e5sbl3eovvx3" path="res://Scripts/Hit.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cqxs6fjh8wynx" path="res://Effects/Files/TX_Decal_Blood.png" id="2"]
+[ext_resource type="Material" uid="uid://cnhb3jnedbwud" path="res://Effects/Emitters/Hit_Blood.tres" id="3"]
+[ext_resource type="Material" uid="uid://bdrd5ap35ycf8" path="res://Effects/Files/MT_Hit_Blood.tres" id="4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_kpr6f"]
+material = ExtResource("4")
+size = Vector2(0.1, 0.1)
+
+[node name="Hit_Blood" type="Node3D" unique_id=1389674661 node_paths=PackedStringArray("decal", "impact")]
+script = ExtResource("1")
+decal = NodePath("Decal")
+impact = NodePath("Impact")
+
+[node name="Decal" type="Decal" parent="." unique_id=347535985]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+size = Vector3(0.2, 0.2, 0.2)
+texture_albedo = ExtResource("2")
+distance_fade_enabled = true
+distance_fade_begin = 100.0
+
+[node name="Impact" type="GPUParticles3D" parent="." unique_id=62599945]
+process_mode = 3
+cast_shadow = 0
+emitting = false
+amount = 2
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+local_coords = true
+process_material = ExtResource("3")
+draw_pass_1 = SubResource("QuadMesh_kpr6f")

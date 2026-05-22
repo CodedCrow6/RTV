@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://eyoixh3abumv"]
+
+[ext_resource type="Script" uid="uid://8ewb5odrpkfm" path="res://Scripts/Door.gd" id="1"]
+[ext_resource type="Resource" uid="uid://c71j1mhs0oap6" path="res://Audio/Interaction/Door_Wood.tres" id="2"]
+[ext_resource type="ArrayMesh" uid="uid://o3wigkjpupna" path="res://Modular/Doors/Files/MS_Door_R.obj" id="3"]
+[ext_resource type="Material" uid="uid://by13cxpqclquu" path="res://Modular/Doors/Files/MT_Door_Shack.tres" id="4"]
+[ext_resource type="Script" uid="uid://dn8h8ut7uigli" path="res://Scripts/Surface.gd" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://dalff7oubhi41" path="res://Modular/Doors/Files/MS_Door_R_Handle.obj" id="6"]
+[ext_resource type="PackedScene" uid="uid://cr5wm4nbxtuwi" path="res://AI/Tools/Navblock.tscn" id="7"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_326w5"]
+data = PackedVector3Array(-1, 2.3, 0, -1, 0.02, 0, -1, 2.3, -0.04, -1, 2.3, -0.04, -1, 0.02, 0, -1, 0.02, -0.04, -1, 2.3, -0.04, -1, 0.02, -0.04, 0, 2.3, -0.04, 0, 2.3, -0.04, -1, 0.02, -0.04, 0, 0.02, -0.04, 0, 2.3, -0.04, 0, 0.02, -0.04, 0, 2.3, 0, 0, 2.3, 0, 0, 0.02, -0.04, 0, 0.02, 0, 0, 2.3, 0, 0, 0.02, 0, -1, 2.3, 0, -1, 2.3, 0, 0, 0.02, 0, -1, 0.02, 0, 0, 0.02, -0.04, -1, 0.02, -0.04, 0, 0.02, 0, 0, 0.02, 0, -1, 0.02, -0.04, -1, 0.02, 0, -1, 2.3, -0.04, 0, 2.3, -0.04, -1, 2.3, 0, -1, 2.3, 0, 0, 2.3, -0.04, 0, 2.3, 0, -1.002, 1.2, -0.01, -1.002, 1, -0.01, -1.002, 1.2, -0.03, -1.002, 1.2, -0.03, -1.002, 1, -0.01, -1.002, 1, -0.03, -1.002, 1.2, -0.03, -1.002, 1, -0.03, -1, 1.2, -0.03, -1, 1.2, -0.03, -1.002, 1, -0.03, -1, 1, -0.03, -1, 1.2, -0.01, -1, 1, -0.01, -1.002, 1.2, -0.01, -1.002, 1.2, -0.01, -1, 1, -0.01, -1.002, 1, -0.01, -1, 1, -0.03, -1.002, 1, -0.03, -1, 1, -0.01, -1, 1, -0.01, -1.002, 1, -0.03, -1.002, 1, -0.01, -1.002, 1.2, -0.03, -1, 1.2, -0.03, -1.002, 1.2, -0.01, -1.002, 1.2, -0.01, -1, 1.2, -0.03, -1, 1.2, -0.01, -0.94, 1.2, 0.005, -0.94, 1, 0.005, -0.94, 1.2, 0, -0.94, 1.2, 0, -0.94, 1, 0.005, -0.94, 1, 0, -0.9, 1.2, 0, -0.9, 1, 0, -0.9, 1.2, 0.005, -0.9, 1.2, 0.005, -0.9, 1, 0, -0.9, 1, 0.005, -0.9, 1.2, 0.005, -0.9, 1, 0.005, -0.94, 1.2, 0.005, -0.94, 1.2, 0.005, -0.9, 1, 0.005, -0.94, 1, 0.005, -0.9, 1, 0, -0.94, 1, 0, -0.9, 1, 0.005, -0.9, 1, 0.005, -0.94, 1, 0, -0.94, 1, 0.005, -0.94, 1.2, 0, -0.9, 1.2, 0, -0.94, 1.2, 0.005, -0.94, 1.2, 0.005, -0.9, 1.2, 0, -0.9, 1.2, 0.005, -0.94, 1, -0.04, -0.94, 1, -0.045, -0.94, 1.2, -0.04, -0.94, 1.2, -0.04, -0.94, 1, -0.045, -0.94, 1.2, -0.045, -0.9, 1, -0.045, -0.9, 1, -0.04, -0.9, 1.2, -0.045, -0.9, 1.2, -0.045, -0.9, 1, -0.04, -0.9, 1.2, -0.04, -0.94, 1, -0.045, -0.9, 1, -0.045, -0.94, 1.2, -0.045, -0.94, 1.2, -0.045, -0.9, 1, -0.045, -0.9, 1.2, -0.045, -0.94, 1, -0.045, -0.94, 1, -0.04, -0.9, 1, -0.045, -0.9, 1, -0.045, -0.94, 1, -0.04, -0.9, 1, -0.04, -0.9, 1.2, -0.045, -0.9, 1.2, -0.04, -0.94, 1.2, -0.045, -0.94, 1.2, -0.045, -0.9, 1.2, -0.04, -0.94, 1.2, -0.04)
+
+[node name="Door_Shack_R" type="Node3D" unique_id=1682174205 node_paths=PackedStringArray("handle")]
+script = ExtResource("1")
+openAngle = Vector3(0, 100, 0)
+audioEvent = ExtResource("2")
+handle = NodePath("Handle")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=639546440]
+mesh = ExtResource("3")
+surface_material_override/0 = ExtResource("4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Mesh" unique_id=1353840478 groups=["Interactable"]]
+collision_layer = 8
+script = ExtResource("5")
+surface = "Wood"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/StaticBody3D" unique_id=1177035106]
+shape = SubResource("ConcavePolygonShape3D_326w5")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=2001619885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 1.16, 0)
+mesh = ExtResource("6")
+surface_material_override/0 = ExtResource("4")
+
+[node name="Navblock" parent="." unique_id=1090696677 instance=ExtResource("7")]
+transform = Transform3D(0.1, 0, 0, 0, 1, 0, 0, 0, 0.75, 0, 0, 0.5)

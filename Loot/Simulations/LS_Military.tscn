@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://1ft7b3200ef3"]
+
+[ext_resource type="Script" uid="uid://d05ujr6r045lr" path="res://Scripts/LootSimulation.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bvurvccera8lv" path="res://Fonts/Lora-Medium.ttf" id="2"]
+
+[node name="LS_Military" type="Node3D" unique_id=1827110477]
+script = ExtResource("1")
+military = true
+
+[node name="Label" type="Label3D" parent="." unique_id=796229169]
+pixel_size = 0.01
+billboard = 1
+modulate = Color(0, 1, 0, 1)
+text = "LS_MILITARY"
+font = ExtResource("2")

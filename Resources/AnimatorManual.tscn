@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://xyyd37xw8sgl"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_72epa"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ba45v"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_70dsd"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i2yxg"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_we3oj"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f8y71"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_icqg8"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qh1rn"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qutvt"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4nasq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p2bn0"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tj2k0"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pu2qm"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sbv4j"]
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i868p"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Back"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7hvex"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ghgd"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nurwh"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Back"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kync8"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t268u"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5nmig"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vqw3x"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xc7w4"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kgybu"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6tf5w"]
+advance_mode = 2
+advance_condition = &"Reload"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gr2ny"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o5d5p"]
+advance_mode = 2
+advance_condition = &"Insert_Start"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hgsp8"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Insert_End"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c8ftd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_omdvb"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Insert_Start"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eo5dd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x3yfc"]
+advance_mode = 2
+advance_condition = &"Insert_End"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nmvv0"]
+advance_mode = 2
+advance_condition = &"Insert"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jfkob"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_igfkv"]
+advance_mode = 2
+advance_condition = &"Ammo_Check"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dlj2s"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_3pj8i"]
+states/Ammo_Check/node = SubResource("AnimationNodeAnimation_72epa")
+states/Ammo_Check/position = Vector2(582, 100)
+states/End/node = null
+states/End/position = Vector2(705, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_ba45v")
+states/Idle/position = Vector2(382, 100)
+states/Insert/node = SubResource("AnimationNodeAnimation_70dsd")
+states/Insert/position = Vector2(382, 435)
+states/Insert_End/node = SubResource("AnimationNodeAnimation_i2yxg")
+states/Insert_End/position = Vector2(654, 214)
+states/Insert_Idle/node = SubResource("AnimationNodeAnimation_we3oj")
+states/Insert_Idle/position = Vector2(382, 320)
+states/Insert_Start/node = SubResource("AnimationNodeAnimation_f8y71")
+states/Insert_Start/position = Vector2(382, 214)
+states/Inspect_Back/node = SubResource("AnimationNodeAnimation_icqg8")
+states/Inspect_Back/position = Vector2(382, -209)
+states/Inspect_Back_Idle/node = SubResource("AnimationNodeAnimation_qh1rn")
+states/Inspect_Back_Idle/position = Vector2(654, -50)
+states/Inspect_Back_Return/node = SubResource("AnimationNodeAnimation_qutvt")
+states/Inspect_Back_Return/position = Vector2(90, -209)
+states/Inspect_Front/node = SubResource("AnimationNodeAnimation_4nasq")
+states/Inspect_Front/position = Vector2(383, -50)
+states/Inspect_Front_Idle/node = SubResource("AnimationNodeAnimation_p2bn0")
+states/Inspect_Front_Idle/position = Vector2(90, -50)
+states/Reload/node = SubResource("AnimationNodeAnimation_tj2k0")
+states/Reload/position = Vector2(151, 214)
+states/Start/node = null
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_pu2qm"), "Idle", "Inspect_Front", SubResource("AnimationNodeStateMachineTransition_sbv4j"), "Inspect_Front", "Inspect_Back", SubResource("AnimationNodeStateMachineTransition_i868p"), "Inspect_Back", "Inspect_Back_Idle", SubResource("AnimationNodeStateMachineTransition_7hvex"), "Inspect_Back", "Inspect_Back_Return", SubResource("AnimationNodeStateMachineTransition_5ghgd"), "Inspect_Back_Return", "Inspect_Back", SubResource("AnimationNodeStateMachineTransition_nurwh"), "Inspect_Back_Return", "Inspect_Front_Idle", SubResource("AnimationNodeStateMachineTransition_kync8"), "Inspect_Front", "Inspect_Front_Idle", SubResource("AnimationNodeStateMachineTransition_t268u"), "Inspect_Front_Idle", "Inspect_Front", SubResource("AnimationNodeStateMachineTransition_5nmig"), "Inspect_Front_Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_vqw3x"), "Inspect_Back_Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_xc7w4"), "Inspect_Back_Idle", "Inspect_Front", SubResource("AnimationNodeStateMachineTransition_kgybu"), "Idle", "Reload", SubResource("AnimationNodeStateMachineTransition_6tf5w"), "Reload", "Idle", SubResource("AnimationNodeStateMachineTransition_gr2ny"), "Idle", "Insert_Start", SubResource("AnimationNodeStateMachineTransition_o5d5p"), "Insert_Start", "Insert_End", SubResource("AnimationNodeStateMachineTransition_hgsp8"), "Insert_End", "Idle", SubResource("AnimationNodeStateMachineTransition_c8ftd"), "Insert_End", "Insert_Start", SubResource("AnimationNodeStateMachineTransition_omdvb"), "Insert_Start", "Insert_Idle", SubResource("AnimationNodeStateMachineTransition_eo5dd"), "Insert_Idle", "Insert_End", SubResource("AnimationNodeStateMachineTransition_x3yfc"), "Insert_Idle", "Insert", SubResource("AnimationNodeStateMachineTransition_nmvv0"), "Insert", "Insert_Idle", SubResource("AnimationNodeStateMachineTransition_jfkob"), "Idle", "Ammo_Check", SubResource("AnimationNodeStateMachineTransition_igfkv"), "Ammo_Check", "Idle", SubResource("AnimationNodeStateMachineTransition_dlj2s")]
+graph_offset = Vector2(-327, -278)
+
+[node name="Animator" type="AnimationTree" unique_id=1666207629]
+active = false
+tree_root = SubResource("AnimationNodeStateMachine_3pj8i")
+parameters/conditions/Ammo_Check = false
+parameters/conditions/Insert = false
+parameters/conditions/Insert_End = false
+parameters/conditions/Insert_Start = false
+parameters/conditions/Inspect_Back = false
+parameters/conditions/Inspect_Front = false
+parameters/conditions/Inspect_Idle = false
+parameters/conditions/Reload = false

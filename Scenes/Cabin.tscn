@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cvig64acsa3vt"]
+
+[ext_resource type="Script" uid="uid://cjnk5suanxgwd" path="res://Scripts/Map.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dn6hfk3l00pxr" path="res://Assets/Cabin/Cabin.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://du7oen5kpw84c" path="res://Resources/World.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://2wmql81mtpaj" path="res://Scenes/Core.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://b0uxg0jjfgw0j" path="res://Resources/Killbox.tscn" id="5"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_vh23b"]
+cell_size = 0.1
+cell_height = 0.1
+filter_low_hanging_obstacles = true
+filter_ledge_spans = true
+filter_walkable_low_height_spans = true
+
+[node name="Map" type="Node3D" unique_id=645991669]
+script = ExtResource("1")
+mapName = "Cabin"
+mapType = "Shelter"
+shelterLocation = "Village"
+
+[node name="Content" type="NavigationRegion3D" parent="." unique_id=712939763]
+navigation_mesh = SubResource("NavigationMesh_vh23b")
+use_edge_connections = false
+
+[node name="Cabin" parent="Content" unique_id=1935541504 instance=ExtResource("2")]
+
+[node name="World" parent="." unique_id=1443454401 instance=ExtResource("3")]
+enable = true
+shelter = true
+
+[node name="Core" parent="." unique_id=2137964917 instance=ExtResource("4")]
+
+[node name="Killbox" parent="." unique_id=615657397 instance=ExtResource("5")]

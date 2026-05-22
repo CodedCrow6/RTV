@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://cdkto776re66n"]
+
+[ext_resource type="Script" uid="uid://f0w1gy10mbn1" path="res://Scripts/Loader.gd" id="1"]
+[ext_resource type="Resource" uid="uid://f0377i5t0teb" path="res://Loot/Kits/Kit_MP5K.tres" id="2"]
+[ext_resource type="Resource" uid="uid://b1jb3vlfoknda" path="res://Loot/Kits/Kit_Makarov.tres" id="3"]
+[ext_resource type="Resource" uid="uid://drbk82tpax0ih" path="res://Loot/Kits/Kit_Colt.tres" id="4"]
+[ext_resource type="Resource" uid="uid://5r66gm3ncdme" path="res://Loot/Kits/Kit_Glock.tres" id="5"]
+[ext_resource type="Resource" uid="uid://bfvs0kdpks1eh" path="res://Loot/Kits/Kit_Mosin.tres" id="6"]
+[ext_resource type="Resource" uid="uid://chkj86kja3kma" path="res://Loot/Kits/Kit_Remington.tres" id="7"]
+[ext_resource type="Texture2D" uid="uid://bdctcp1c7t1t7" path="res://Editor/RTV_Loading.png" id="8"]
+[ext_resource type="Material" uid="uid://hkde7bwg7viq" path="res://UI/Effects/MT_Loading.tres" id="9"]
+[ext_resource type="Texture2D" uid="uid://jrior17672b2" path="res://UI/Sprites/Icon_Loading.png" id="10"]
+[ext_resource type="Theme" uid="uid://bropuksxsvs0g" path="res://UI/Themes/Theme.tres" id="11"]
+
+[sub_resource type="Animation" id="Animation_qml4g"]
+resource_name = "Fade_In"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Loader/Overlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_61vyd"]
+resource_name = "Fade_In_Loading"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Loader")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"ShowLoadingScreen"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Loader/Overlay:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hhide"]
+resource_name = "Fade_Out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Loader/Overlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Loader")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"HideLoadingScreen"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_iobx6"]
+resource_name = "Fade_Out_Loading"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Loader")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"HideLoadingScreen"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Loader/Overlay:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6v23s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Loader/Overlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lhp84"]
+_data = {
+&"Fade_In": SubResource("Animation_qml4g"),
+&"Fade_In_Loading": SubResource("Animation_61vyd"),
+&"Fade_Out": SubResource("Animation_hhide"),
+&"Fade_Out_Loading": SubResource("Animation_iobx6"),
+&"RESET": SubResource("Animation_6v23s")
+}
+
+[node name="Loader" type="CanvasLayer" unique_id=642344790]
+process_mode = 3
+script = ExtResource("1")
+startingKits = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")]
+
+[node name="Screen" type="Control" parent="." unique_id=202395953]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="Screen" unique_id=1867405578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="Circle" type="TextureRect" parent="Screen" unique_id=949702839]
+material = ExtResource("9")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = 20.0
+offset_right = 16.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Screen" unique_id=1588621536]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -12.5
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("11")
+text = "Loading..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Overlay" type="TextureRect" parent="." unique_id=2108278637]
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1633331232]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_lhp84")

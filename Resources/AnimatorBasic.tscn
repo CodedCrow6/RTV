@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://dlkci4x8vsi6k"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wmih1"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j7sye"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v64to"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_71eyx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e0clg"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uv4hi"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f7os5"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kqw71"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t3roo"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n4j08"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ua3hk"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wblfh"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t6rn2"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n8er6"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rh1kk"]
+advance_mode = 2
+advance_condition = &"Reload_Tactical"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vep72"]
+advance_mode = 2
+advance_condition = &"Reload_Empty"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ed2n1"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vje5c"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_11ybq"]
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_11v6j"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Back"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ln7d3"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_35gih"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_337lj"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vgaa3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wi6wx"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ax72j"]
+xfade_time = 0.1
+priority = 0
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h0xer"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Back"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uhf7b"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Front"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_osfkk"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+advance_condition = &"Inspect_Idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j1phc"]
+advance_mode = 2
+advance_condition = &"Ammo_Check"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_loy54"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nl4oa"]
+advance_mode = 2
+advance_condition = &"Magazine_Attach_Empty"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hmmck"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ym6nd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m7aqr"]
+advance_mode = 2
+advance_condition = &"Magazine_Attach_Tactical"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_05v2v"]
+advance_mode = 2
+advance_condition = &"Magazine_Detach"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jocg0"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0ye2f"]
+advance_mode = 2
+advance_condition = &"Charge"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_73ejc"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_j7sye"]
+states/Ammo_Check/node = SubResource("AnimationNodeAnimation_wmih1")
+states/Ammo_Check/position = Vector2(683, 100)
+states/Charge/node = SubResource("AnimationNodeAnimation_j7sye")
+states/Charge/position = Vector2(885, 297)
+states/End/node = null
+states/End/position = Vector2(820, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_v64to")
+states/Idle/position = Vector2(450, 100)
+states/Inspect_Back/node = SubResource("AnimationNodeAnimation_71eyx")
+states/Inspect_Back/position = Vector2(450, -211)
+states/Inspect_Back_Idle/node = SubResource("AnimationNodeAnimation_e0clg")
+states/Inspect_Back_Idle/position = Vector2(711, -84)
+states/Inspect_Back_Return/node = SubResource("AnimationNodeAnimation_uv4hi")
+states/Inspect_Back_Return/position = Vector2(180, -211)
+states/Inspect_Front/node = SubResource("AnimationNodeAnimation_f7os5")
+states/Inspect_Front/position = Vector2(450, -84)
+states/Inspect_Front_Idle/node = SubResource("AnimationNodeAnimation_kqw71")
+states/Inspect_Front_Idle/position = Vector2(180, -84)
+states/Magazine_Attach_Empty/node = SubResource("AnimationNodeAnimation_t3roo")
+states/Magazine_Attach_Empty/position = Vector2(341, 297)
+states/Magazine_Attach_Tactical/node = SubResource("AnimationNodeAnimation_n4j08")
+states/Magazine_Attach_Tactical/position = Vector2(553, 297)
+states/Magazine_Detach/node = SubResource("AnimationNodeAnimation_ua3hk")
+states/Magazine_Detach/position = Vector2(746, 297)
+states/Reload_Empty/node = SubResource("AnimationNodeAnimation_wblfh")
+states/Reload_Empty/position = Vector2(14, 297)
+states/Reload_Tactical/node = SubResource("AnimationNodeAnimation_t6rn2")
+states/Reload_Tactical/position = Vector2(160, 297)
+states/Start/node = null
+states/Start/position = Vector2(171, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_n8er6"), "Idle", "Reload_Tactical", SubResource("AnimationNodeStateMachineTransition_rh1kk"), "Idle", "Reload_Empty", SubResource("AnimationNodeStateMachineTransition_vep72"), "Reload_Empty", "Idle", SubResource("AnimationNodeStateMachineTransition_ed2n1"), "Reload_Tactical", "Idle", SubResource("AnimationNodeStateMachineTransition_vje5c"), "Idle", "Inspect_Front", SubResource("AnimationNodeStateMachineTransition_11ybq"), "Inspect_Front", "Inspect_Back", SubResource("AnimationNodeStateMachineTransition_11v6j"), "Inspect_Back", "Inspect_Back_Idle", SubResource("AnimationNodeStateMachineTransition_ln7d3"), "Inspect_Back_Idle", "Inspect_Front", SubResource("AnimationNodeStateMachineTransition_35gih"), "Inspect_Back_Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_337lj"), "Inspect_Front_Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_vgaa3"), "Inspect_Front", "Inspect_Front_Idle", SubResource("AnimationNodeStateMachineTransition_wi6wx"), "Inspect_Front_Idle", "Inspect_Front", SubResource("AnimationNodeStateMachineTransition_ax72j"), "Inspect_Back_Return", "Inspect_Back", SubResource("AnimationNodeStateMachineTransition_h0xer"), "Inspect_Back", "Inspect_Back_Return", SubResource("AnimationNodeStateMachineTransition_uhf7b"), "Inspect_Back_Return", "Inspect_Front_Idle", SubResource("AnimationNodeStateMachineTransition_osfkk"), "Idle", "Ammo_Check", SubResource("AnimationNodeStateMachineTransition_j1phc"), "Ammo_Check", "Idle", SubResource("AnimationNodeStateMachineTransition_loy54"), "Idle", "Magazine_Attach_Empty", SubResource("AnimationNodeStateMachineTransition_nl4oa"), "Magazine_Attach_Empty", "Idle", SubResource("AnimationNodeStateMachineTransition_hmmck"), "Magazine_Attach_Tactical", "Idle", SubResource("AnimationNodeStateMachineTransition_ym6nd"), "Idle", "Magazine_Attach_Tactical", SubResource("AnimationNodeStateMachineTransition_m7aqr"), "Idle", "Magazine_Detach", SubResource("AnimationNodeStateMachineTransition_05v2v"), "Magazine_Detach", "Idle", SubResource("AnimationNodeStateMachineTransition_jocg0"), "Idle", "Charge", SubResource("AnimationNodeStateMachineTransition_0ye2f"), "Charge", "Idle", SubResource("AnimationNodeStateMachineTransition_73ejc")]
+graph_offset = Vector2(-183, -349)
+
+[node name="Animator" type="AnimationTree" unique_id=1352413776]
+tree_root = SubResource("AnimationNodeStateMachine_j7sye")
+parameters/conditions/Ammo_Check = false
+parameters/conditions/Charge = false
+parameters/conditions/Inspect_Back = false
+parameters/conditions/Inspect_Front = false
+parameters/conditions/Inspect_Idle = false
+parameters/conditions/Magazine_Attach_Empty = false
+parameters/conditions/Magazine_Attach_Tactical = false
+parameters/conditions/Magazine_Detach = false
+parameters/conditions/Reload_Empty = false
+parameters/conditions/Reload_Tactical = false

@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://du7oen5kpw84c"]
+
+[ext_resource type="Script" uid="uid://bm1p3kxba1ejw" path="res://Scripts/World.gd" id="1"]
+[ext_resource type="Material" uid="uid://1isvfsnhjpsb" path="res://Environment/Skyboxes/Dynamic.tres" id="2"]
+[ext_resource type="Material" uid="uid://cnxip0yksmfwd" path="res://Environment/Water/Files/MT_Water.tres" id="3"]
+[ext_resource type="Material" uid="uid://wggebdqw68sc" path="res://Environment/Water/Files/MT_Underwater.tres" id="4"]
+[ext_resource type="Environment" uid="uid://c0qcdgfufd3d5" path="res://Environment/Main.tres" id="5"]
+[ext_resource type="Script" uid="uid://b317cs6vlpp83" path="res://Scripts/Follow.gd" id="6"]
+[ext_resource type="Material" uid="uid://djul12ar08v68" path="res://Effects/Emitters/Rain.tres" id="7"]
+[ext_resource type="Material" uid="uid://bf4tcstjn1wje" path="res://Effects/Files/MT_Rain.tres" id="8"]
+[ext_resource type="Material" uid="uid://bhpk5jh31is5o" path="res://Effects/Emitters/Snow.tres" id="9"]
+[ext_resource type="Material" uid="uid://dl4qgfj47csos" path="res://Effects/Files/MT_Snow.tres" id="10"]
+[ext_resource type="AudioStream" uid="uid://bneocm46qgdhm" path="res://Audio/Ambient/Files/Ambient_Dawn.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://b77hg44vorfqs" path="res://Audio/Ambient/Files/Ambient_Day.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://cfpkr4pm7ipcx" path="res://Audio/Ambient/Files/Ambient_Dusk.wav" id="13"]
+[ext_resource type="AudioStream" uid="uid://drqnkhpego62m" path="res://Audio/Ambient/Files/Ambient_Night.wav" id="14"]
+[ext_resource type="AudioStream" uid="uid://bm5r3p5ii6qvk" path="res://Audio/Ambient/Files/Rain.wav" id="15"]
+[ext_resource type="AudioStream" uid="uid://dx8cmfi57qotg" path="res://Audio/Ambient/Files/Wind_Light.wav" id="16"]
+[ext_resource type="AudioStream" uid="uid://bqcqt3k55jwas" path="res://Audio/Ambient/Files/Wind_Heavy.wav" id="17"]
+[ext_resource type="AudioStream" uid="uid://diwkpo8juobf3" path="res://Audio/Ambient/Files/Wind_Howl.wav" id="18"]
+[ext_resource type="AudioStream" uid="uid://51c5dxsr8s6i" path="res://Audio/Ambient/Files/Thunder.wav" id="19"]
+[ext_resource type="AudioStream" uid="uid://df78uun33xb37" path="res://Audio/Ambient/Files/Thunder_Strike_01.wav" id="20"]
+[ext_resource type="AudioStream" uid="uid://colukvt71yj5t" path="res://Audio/Ambient/Files/Thunder_Strike_02.wav" id="21"]
+[ext_resource type="AudioStream" uid="uid://bjyawt16kuo4c" path="res://Audio/Ambient/Files/Thunder_Strike_03.wav" id="22"]
+[ext_resource type="AudioStream" uid="uid://cddysqrbel87p" path="res://Audio/Ambient/Files/Thunder_Strike_04.wav" id="23"]
+[ext_resource type="AudioStream" uid="uid://dyqwb6surmf1" path="res://Audio/Ambient/Files/Thunder_Strike_05.wav" id="24"]
+[ext_resource type="AudioStream" uid="uid://cp5xyu6d8ucvc" path="res://Audio/Ambient/Files/Thunder_Strike_06.wav" id="25"]
+[ext_resource type="AudioStream" uid="uid://dvhd1r6oja5jj" path="res://Audio/Ambient/Files/Thunder_Strike_07.wav" id="26"]
+[ext_resource type="AudioStream" uid="uid://k0f4atdda4dd" path="res://Audio/Ambient/Files/Thunder_Strike_08.wav" id="27"]
+[ext_resource type="Script" uid="uid://bh07ranxakpow" path="res://Scripts/DynamicAmbient.gd" id="28"]
+
+[sub_resource type="Gradient" id="Gradient_wp16y"]
+offsets = PackedFloat32Array(0.2, 0.3, 0.4, 0.6, 0.7, 0.8)
+colors = PackedColorArray(0.392157, 0.470588, 0.54902, 1, 0.313726, 0.392157, 0.431373, 1, 0.431373, 0.470588, 0.509804, 1, 0.431373, 0.470588, 0.509804, 1, 0.313726, 0.392157, 0.431373, 1, 0.392157, 0.470588, 0.54902, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lgcql"]
+gradient = SubResource("Gradient_wp16y")
+
+[sub_resource type="Gradient" id="Gradient_e0w2k"]
+offsets = PackedFloat32Array(0.2, 0.3, 0.4, 0.6, 0.7, 0.8)
+colors = PackedColorArray(0.392157, 0.470588, 0.54902, 1, 0.313726, 0.392157, 0.431373, 1, 0.313726, 0.352941, 0.392157, 1, 0.313726, 0.352941, 0.392157, 1, 0.313726, 0.392157, 0.431373, 1, 0.392157, 0.470588, 0.54902, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nv0dv"]
+gradient = SubResource("Gradient_e0w2k")
+
+[sub_resource type="Gradient" id="Gradient_lxx1c"]
+offsets = PackedFloat32Array(0.208333, 0.291667, 0.333333, 0.666667, 0.708333, 0.791667)
+colors = PackedColorArray(0.137255, 0.156863, 0.176471, 1, 0.745421, 0.862926, 0.902095, 1, 0.941176, 0.960784, 1, 1, 0.941176, 0.960784, 1, 1, 0.862745, 0.666667, 0.509804, 1, 0.137255, 0.156863, 0.176471, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 24
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wv4fv"]
+gradient = SubResource("Gradient_lxx1c")
+
+[sub_resource type="Gradient" id="Gradient_nkfut"]
+offsets = PackedFloat32Array(0.208333, 0.291667, 0.375, 0.625, 0.75, 0.791667)
+colors = PackedColorArray(0, 0, 0, 1, 0.568627, 0.666667, 0.705882, 1, 0.901961, 0.941176, 1, 1, 0.901961, 0.941176, 1, 1, 0.784314, 0.588235, 0.392157, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 24
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1048h"]
+gradient = SubResource("Gradient_nkfut")
+
+[sub_resource type="Gradient" id="Gradient_nmxxe"]
+offsets = PackedFloat32Array(0.2, 0.5, 0.8)
+colors = PackedColorArray(0, 0, 0, 1, 0.501961, 0.501961, 0.501961, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jd8sh"]
+gradient = SubResource("Gradient_nmxxe")
+
+[sub_resource type="Gradient" id="Gradient_b8yy0"]
+offsets = PackedFloat32Array(0.25, 0.291667, 0.416667, 0.583333, 0.708333, 0.75)
+colors = PackedColorArray(0, 0, 0, 1, 0.862745, 0.784314, 0.627451, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.705882, 0.588235, 0.470588, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 24
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ch476"]
+gradient = SubResource("Gradient_b8yy0")
+
+[sub_resource type="Gradient" id="Gradient_lx2ye"]
+offsets = PackedFloat32Array(0.25, 0.291667, 0.375, 0.416667, 0.583333, 0.625, 0.708333, 0.75)
+colors = PackedColorArray(0, 0, 0, 1, 0.156863, 0.117647, 0.0392157, 1, 0.156863, 0.117647, 0.0392157, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.156863, 0.117647, 0.0392157, 1, 0.156863, 0.117647, 0.0392157, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 24
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wp16y"]
+gradient = SubResource("Gradient_lx2ye")
+
+[sub_resource type="Gradient" id="Gradient_w8go2"]
+offsets = PackedFloat32Array(0.25, 0.291667, 0.75, 0.791667)
+colors = PackedColorArray(0.235294, 0.313726, 0.392157, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235294, 0.313726, 0.392157, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 24
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qmwua"]
+gradient = SubResource("Gradient_w8go2")
+
+[sub_resource type="Gradient" id="Gradient_hvsnr"]
+offsets = PackedFloat32Array(0.1, 0.3, 0.5, 0.7, 0.9)
+colors = PackedColorArray(0, 0, 0, 1, 0.0980392, 0.117647, 0.117647, 1, 0.156863, 0.176471, 0.117647, 1, 0.156863, 0.117647, 0.0588235, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_iiuhk"]
+gradient = SubResource("Gradient_hvsnr")
+
+[sub_resource type="Curve" id="Curve_1t7mx"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0.25, 4), 0.0, 0.0, 0, 0, Vector2(0.4, 2), 0.0, 0.0, 0, 0, Vector2(0.5, 2), 0.0, 0.0, 0, 0, Vector2(0.6, 2), 0.0, 0.0, 0, 0, Vector2(0.75, 4), 0.0, 0.0, 0, 0]
+point_count = 5
+metadata/_snap_enabled = true
+metadata/_snap_count = 20
+
+[sub_resource type="CurveTexture" id="CurveTexture_g703v"]
+curve = SubResource("Curve_1t7mx")
+
+[sub_resource type="Curve" id="Curve_wp16y"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0.15, 4), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(0.75, 1), 0.0, 0.0, 0, 0, Vector2(0.85, 4), 0.0, 0.0, 0, 0]
+point_count = 5
+metadata/_snap_enabled = true
+metadata/_snap_count = 20
+
+[sub_resource type="CurveTexture" id="CurveTexture_lgcql"]
+curve = SubResource("Curve_wp16y")
+
+[sub_resource type="Curve" id="Curve_lgcql"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.25, 0.5), 0.0, 0.0, 0, 0, Vector2(0.35, 0.2), 0.0, 0.0, 0, 0, Vector2(0.5, 0.2), 0.0, 0.0, 0, 0, Vector2(0.65000004, 0.2), 0.0, 0.0, 0, 0, Vector2(0.75, 0.5), 0.0, 0.0, 0, 0]
+point_count = 6
+metadata/_snap_count = 20
+metadata/_snap_enabled = true
+
+[sub_resource type="CurveTexture" id="CurveTexture_wn1eq"]
+curve = SubResource("Curve_lgcql")
+
+[sub_resource type="QuadMesh" id="QuadMesh_o7e7g"]
+material = ExtResource("8")
+size = Vector2(0.01, 0.1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_sn7qo"]
+material = ExtResource("10")
+size = Vector2(0.04, 0.04)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_e71oe"]
+playback_mode = 1
+streams_count = 8
+stream_0/stream = ExtResource("20")
+stream_1/stream = ExtResource("21")
+stream_2/stream = ExtResource("22")
+stream_3/stream = ExtResource("23")
+stream_4/stream = ExtResource("24")
+stream_5/stream = ExtResource("25")
+stream_6/stream = ExtResource("26")
+stream_7/stream = ExtResource("27")
+
+[node name="World" type="Node3D" unique_id=1443454401]
+script = ExtResource("1")
+ambientColor = SubResource("GradientTexture1D_lgcql")
+overcastColor = SubResource("GradientTexture1D_nv0dv")
+skyColor = SubResource("GradientTexture1D_wv4fv")
+horizonColor = SubResource("GradientTexture1D_1048h")
+groundColor = SubResource("GradientTexture1D_jd8sh")
+sunColor = SubResource("GradientTexture1D_ch476")
+sunScatter = SubResource("GradientTexture1D_wp16y")
+moonColor = SubResource("GradientTexture1D_qmwua")
+underwaterColor = SubResource("GradientTexture1D_iiuhk")
+sunEnergy = SubResource("CurveTexture_g703v")
+skyReflection = SubResource("CurveTexture_lgcql")
+fogDensity = SubResource("CurveTexture_wn1eq")
+skyMaterial = ExtResource("2")
+waterMaterial = ExtResource("3")
+underwaterMaterial = ExtResource("4")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=862946542]
+environment = ExtResource("5")
+
+[node name="Planet" type="Node3D" parent="." unique_id=1593487459]
+transform = Transform3D(0.183012, 0.183011, -0.965924, 0.707105, -0.707102, 8.74226e-08, -0.683011, -0.683008, -0.258819, 0, 0, 0)
+
+[node name="Sun" type="Node3D" parent="Planet" unique_id=1280931684]
+transform = Transform3D(1, 5.96046e-08, 1.49012e-08, 0, 1, 1.49012e-08, -2.98023e-08, -1.49012e-08, 1, 0, 0, 0)
+
+[node name="Light" type="DirectionalLight3D" parent="Planet/Sun" unique_id=743322624]
+transform = Transform3D(1, -1.49012e-08, -2.98023e-08, -2.98023e-08, -8.9407e-08, -1, 4.47035e-08, 1, -7.45058e-08, 0, 0, 0)
+light_energy = 2.0
+light_cull_mask = 1048575
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 4.0
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 200.0
+directional_shadow_pancake_size = 1.0
+
+[node name="Moon" type="Node3D" parent="Planet" unique_id=2067211696]
+
+[node name="Light" type="DirectionalLight3D" parent="Planet/Moon" unique_id=1148825941]
+transform = Transform3D(1, -5.96046e-08, 5.96046e-08, 5.96046e-08, 1.49012e-07, 1, -2.98023e-08, -1, 1.63913e-07, 0, 0, 0)
+light_color = Color(0, 0, 0, 1)
+light_energy = 2.0
+light_specular = 2.0
+light_cull_mask = 0
+shadow_normal_bias = 0.05
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 200.0
+directional_shadow_pancake_size = 1.0
+
+[node name="VFX" type="Node3D" parent="." unique_id=888271875]
+script = ExtResource("6")
+
+[node name="Rain" type="GPUParticles3D" parent="VFX" unique_id=413663692]
+visible = false
+cast_shadow = 0
+emitting = false
+amount = 500
+amount_ratio = 0.0
+lifetime = 2.0
+speed_scale = 1.1
+visibility_aabb = AABB(-10, 0, -10, 20, 10, 20)
+process_material = ExtResource("7")
+draw_pass_1 = SubResource("QuadMesh_o7e7g")
+
+[node name="Snow" type="GPUParticles3D" parent="VFX" unique_id=544432746]
+visible = false
+cast_shadow = 0
+emitting = false
+amount = 1000
+amount_ratio = 0.0
+lifetime = 4.0
+speed_scale = 1.1
+visibility_aabb = AABB(-10, 0, -10, 20, 10, 20)
+process_material = ExtResource("9")
+draw_pass_1 = SubResource("QuadMesh_sn7qo")
+
+[node name="Audio" type="Node3D" parent="." unique_id=676805433]
+
+[node name="Dawn" type="AudioStreamPlayer" parent="Audio" unique_id=1837973678]
+stream = ExtResource("11")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Day" type="AudioStreamPlayer" parent="Audio" unique_id=112611863]
+stream = ExtResource("12")
+bus = &"Ambient"
+
+[node name="Dusk" type="AudioStreamPlayer" parent="Audio" unique_id=593250649]
+stream = ExtResource("13")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Night" type="AudioStreamPlayer" parent="Audio" unique_id=565249479]
+stream = ExtResource("14")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Rain" type="AudioStreamPlayer" parent="Audio" unique_id=1033665974]
+stream = ExtResource("15")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Wind_Light" type="AudioStreamPlayer" parent="Audio" unique_id=1277898518]
+stream = ExtResource("16")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Wind_Heavy" type="AudioStreamPlayer" parent="Audio" unique_id=1437324033]
+stream = ExtResource("17")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Wind_Howl" type="AudioStreamPlayer" parent="Audio" unique_id=135228802]
+stream = ExtResource("18")
+volume_db = inf_neg
+bus = &"Ambient"
+
+[node name="Thunder" type="AudioStreamPlayer" parent="Audio" unique_id=1802914891]
+stream = ExtResource("19")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Strike" type="AudioStreamPlayer" parent="Audio" unique_id=1958828788]
+stream = SubResource("AudioStreamRandomizer_e71oe")
+volume_db = -40.0
+bus = &"Ambient"
+
+[node name="Dynamic" type="Node3D" parent="Audio" unique_id=370089498]
+script = ExtResource("28")

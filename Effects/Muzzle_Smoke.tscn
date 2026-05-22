@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ifh3bgc4u7dv"]
+
+[ext_resource type="Material" uid="uid://cv8snjgw10fvi" path="res://Effects/Emitters/Muzzle_Smoke.tres" id="1"]
+[ext_resource type="Material" uid="uid://6hbvahyvaiy4" path="res://Effects/Files/MT_Muzzle_Smoke.tres" id="2"]
+[ext_resource type="Script" uid="uid://b3nsaevtg2goj" path="res://Scripts/ParticleInstance.gd" id="3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_tlq14"]
+material = ExtResource("2")
+
+[node name="Muzzle_Smoke" type="GPUParticles3D" unique_id=1067241705]
+layers = 2
+cast_shadow = 0
+emitting = false
+amount = 10
+lifetime = 0.2
+one_shot = true
+fixed_fps = 60
+process_material = ExtResource("1")
+draw_pass_1 = SubResource("QuadMesh_tlq14")
+script = ExtResource("3")

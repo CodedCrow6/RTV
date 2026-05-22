@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cye7fwmei0etg"]
+
+[ext_resource type="Script" uid="uid://dpnwq4pbyqvyb" path="res://Scripts/AISpawner.gd" id="1"]
+[ext_resource type="Script" uid="uid://byr8wuoq137t" path="res://Scripts/Waypoints.gd" id="2"]
+
+[node name="AI" type="Node3D" unique_id=1791012230]
+script = ExtResource("1")
+
+[node name="A_Pool" type="Node3D" parent="." unique_id=693835940]
+
+[node name="B_Pool" type="Node3D" parent="." unique_id=1284901402]
+
+[node name="Agents" type="Node3D" parent="." unique_id=87284709]
+
+[node name="Waypoints" type="Node3D" parent="." unique_id=1280760274]
+script = ExtResource("2")

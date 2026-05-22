@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://behjjiek26rhr"]
+
+[ext_resource type="Texture2D" uid="uid://vqwe6cc2qrup" path="res://Modular/Decals/Files/TX_Decal_Road_B.png" id="1"]
+
+[node name="Decal_Road_B" type="Decal" unique_id=1111737175]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+size = Vector3(2, 0.1, 2)
+texture_albedo = ExtResource("1")
+distance_fade_enabled = true
+cull_mask = 1

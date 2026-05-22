@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bys4lhk6buyei"]
+
+[ext_resource type="Script" uid="uid://cvn01qq4xfy3d" path="res://Scripts/Explosion.gd" id="1"]
+[ext_resource type="Material" uid="uid://c7adcvqhdo4hr" path="res://Effects/Emitters/Explosion.tres" id="2"]
+[ext_resource type="Material" uid="uid://c8vaivedw5bbc" path="res://Effects/Files/MT_Explosion.tres" id="3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_hs27l"]
+material = ExtResource("3")
+size = Vector2(4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vp2ld"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a2t5l"]
+size = Vector3(80, 80, 80)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b8jcu"]
+size = Vector3(20, 20, 20)
+
+[node name="Explosion" type="Node3D" unique_id=15832942]
+script = ExtResource("1")
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=250955224]
+cast_shadow = 0
+emitting = false
+amount = 1
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+fixed_fps = 60
+local_coords = true
+process_material = ExtResource("2")
+draw_pass_1 = SubResource("QuadMesh_hs27l")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1557129990]
+light_color = Color(1, 0.784314, 0.686275, 1)
+light_energy = 20.0
+shadow_enabled = true
+omni_range = 0.0
+
+[node name="Detector" type="Area3D" parent="." unique_id=776497981]
+collision_layer = 0
+collision_mask = 512
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="Detector" unique_id=1079257277]
+shape = SubResource("BoxShape3D_vp2ld")
+
+[node name="Alert" type="Area3D" parent="." unique_id=421535887]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape3D" parent="Alert" unique_id=1525903997]
+shape = SubResource("BoxShape3D_a2t5l")
+
+[node name="Area" type="Area3D" parent="." unique_id=681828409]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Collision" type="CollisionShape3D" parent="Area" unique_id=1154511785]
+shape = SubResource("BoxShape3D_b8jcu")
+
+[node name="LOS" type="RayCast3D" parent="." unique_id=510405190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0, 10)
+collision_mask = 27

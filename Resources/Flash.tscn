@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dk4gri0x4v7qe"]
+
+[ext_resource type="Script" uid="uid://ccdysk4omvenq" path="res://Scripts/MuzzleFlash.gd" id="1"]
+
+[node name="Flash" type="OmniLight3D" unique_id=56952498]
+light_color = Color(1, 0.882353, 0.823529, 1)
+light_energy = 0.0
+omni_range = 0.0
+script = ExtResource("1")

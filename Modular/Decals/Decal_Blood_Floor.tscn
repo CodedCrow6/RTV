@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b78yunhi57v0j"]
+
+[ext_resource type="Texture2D" uid="uid://c0ptuo0vi5r6y" path="res://Modular/Decals/Files/TX_Decal_Blood_Floor_AL.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cekd4lkdojj0l" path="res://Modular/Decals/Files/TX_Decal_Blood_Floor_ORM.png" id="2"]
+
+[node name="Decal_Blood_Floor" type="Decal" unique_id=1793379396]
+size = Vector3(2, 0.1, 2)
+texture_albedo = ExtResource("1")
+texture_orm = ExtResource("2")
+distance_fade_enabled = true
+cull_mask = 1

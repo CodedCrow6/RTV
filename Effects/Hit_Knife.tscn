@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cfm3puqtjdd4n"]
+
+[ext_resource type="Script" uid="uid://e5sbl3eovvx3" path="res://Scripts/Hit.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bjt7wgqeq0vr8" path="res://Effects/Files/TX_Decal_Knife.png" id="2"]
+[ext_resource type="Material" uid="uid://drkcemxj0cuab" path="res://Effects/Emitters/Hit_Impact.tres" id="3"]
+[ext_resource type="Material" uid="uid://gu0styveq733" path="res://Effects/Files/MT_Hit_Impact.tres" id="4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_kpr6f"]
+material = ExtResource("4")
+size = Vector2(0.1, 0.1)
+
+[node name="Hit_Knife" type="Node3D" unique_id=14350170 node_paths=PackedStringArray("decal", "impact")]
+script = ExtResource("1")
+decal = NodePath("Decal")
+impact = NodePath("Impact")
+
+[node name="Decal" type="Decal" parent="." unique_id=1361081699]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+size = Vector3(0.2, 0.2, 0.2)
+texture_albedo = ExtResource("2")
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+
+[node name="Impact" type="GPUParticles3D" parent="." unique_id=1045704248]
+process_mode = 3
+cast_shadow = 0
+emitting = false
+amount = 4
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = ExtResource("3")
+draw_pass_1 = SubResource("QuadMesh_kpr6f")

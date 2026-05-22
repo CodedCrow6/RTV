@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bhxx74677ia6g"]
+
+[ext_resource type="PackedScene" uid="uid://eyoixh3abumv" path="res://Modular/Doors/Door_Shack_R.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://kai2m07f0ia0" path="res://Modular/Doors/Door_Shack_L.tscn" id="2"]
+
+[node name="Door_Shack_Double" type="Node3D" unique_id=2138523450]
+
+[node name="Door_Shack_R" parent="." unique_id=1428697434 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Door_Shack_L" parent="." unique_id=1937859384 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)

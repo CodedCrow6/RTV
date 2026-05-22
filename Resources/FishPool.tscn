@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ce3oqtcu0jmwp"]
+
+[ext_resource type="Script" uid="uid://b64t50tkd8h5b" path="res://Scripts/FishPool.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cn1rr57brtcqa" path="res://Items/Fishing/Bream/Bream_Active.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://oxq75gnp3a6k" path="res://Items/Fishing/Perch/Perch_Active.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bxmbpkh5eeg6q" path="res://Items/Fishing/Pike/Pike_Active.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://g4k5uv2dg8ak" path="res://Items/Fishing/Roach/Roach_Active.tscn" id="5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k8amd"]
+resource_local_to_scene = true
+flip_faces = true
+size = Vector3(2, 2, 2)
+
+[node name="FishPool" type="MeshInstance3D" unique_id=480805438]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_k8amd")
+script = ExtResource("1")
+species = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")]

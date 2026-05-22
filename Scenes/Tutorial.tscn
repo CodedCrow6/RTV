@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bsc3xdiouytoh"]
+
+[ext_resource type="Script" uid="uid://cjnk5suanxgwd" path="res://Scripts/Map.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dbcpgf51x44ga" path="res://Assets/Tutorial/Tutorial.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://du7oen5kpw84c" path="res://Resources/World.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://2wmql81mtpaj" path="res://Scenes/Core.tscn" id="4"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_vh23b"]
+cell_size = 0.1
+cell_height = 0.1
+filter_low_hanging_obstacles = true
+filter_ledge_spans = true
+filter_walkable_low_height_spans = true
+
+[node name="Map" type="Node3D" unique_id=602481176]
+script = ExtResource("1")
+mapName = "Tutorial"
+mapType = "Tutorial"
+
+[node name="Content" type="NavigationRegion3D" parent="." unique_id=294662564]
+navigation_mesh = SubResource("NavigationMesh_vh23b")
+use_edge_connections = false
+
+[node name="Tutorial" parent="Content" unique_id=700592735 instance=ExtResource("2")]
+
+[node name="World" parent="." unique_id=1443454401 instance=ExtResource("3")]
+shelter = true
+
+[node name="Core" parent="." unique_id=1327044760 instance=ExtResource("4")]

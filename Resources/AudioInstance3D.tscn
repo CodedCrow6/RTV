@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c7e3otqiy2wli"]
+
+[ext_resource type="Script" uid="uid://1mexg1b2td72" path="res://Scripts/AudioInstance3D.gd" id="1"]
+
+[node name="AI3D" type="AudioStreamPlayer3D" unique_id=977302551]
+bus = &"SFX"
+script = ExtResource("1")

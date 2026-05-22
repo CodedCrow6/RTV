@@ -1,0 +1,1124 @@
+[gd_scene format=3 uid="uid://dk7wi3k5t7csr"]
+
+[ext_resource type="Theme" uid="uid://bropuksxsvs0g" path="res://UI/Themes/Theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://hegyq8r8r1vb" path="res://Scripts/Menu.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://c46mwbnmao5q5" path="res://Audio/Music/Road_to_Vostok_OST_Far.mp3" id="3"]
+[ext_resource type="Material" uid="uid://cv8raxpmbb48a" path="res://UI/Effects/MT_Menu.tres" id="4"]
+[ext_resource type="Texture2D" uid="uid://b8qehehfo6ee4" path="res://Editor/RTV_Dynamic.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cvq1k0adg3oti" path="res://Editor/RTV_Logo.png" id="6"]
+[ext_resource type="Script" uid="uid://5esutnk16071" path="res://Scripts/Mode.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://di3ul3fe22qsc" path="res://UI/Sprites/Icon_Skull_White.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cx4t7vai5078a" path="res://UI/Sprites/Icon_Skull_Half.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://cyhb0f74fob3r" path="res://UI/Sprites/Icon_Skull_Red.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dpn8500y2s3hq" path="res://Editor/RTV_Summer.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://beqcj0osfrcp0" path="res://Editor/RTV_Winter.png" id="12"]
+[ext_resource type="PackedScene" uid="uid://ctfpi0y61ypro" path="res://UI/Settings.tscn" id="13"]
+
+[sub_resource type="Gradient" id="Gradient_o00om"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cdx8w"]
+gradient = SubResource("Gradient_o00om")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_glq1y"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_dbi2l"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_akdpe"]
+
+[node name="Menu" type="Control" unique_id=620583386]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=1549334665]
+stream = ExtResource("3")
+volume_db = -10.0
+autoplay = true
+
+[node name="Screen" type="Control" parent="." unique_id=1170595626]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Screen" unique_id=539004662]
+material = ExtResource("4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="Main" type="Control" parent="." unique_id=983250248]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Sprite2D" parent="Main" unique_id=50393405]
+position = Vector2(0, -200)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6")
+
+[node name="Build" type="Label" parent="Main" unique_id=1369510248]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -150.0
+offset_right = 128.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 20
+text = "Demo Version"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="GridContainer" parent="Main" unique_id=469741160]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -85.0
+offset_right = 128.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="New" type="Button" parent="Main/Buttons" unique_id=593764434]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "New game"
+
+[node name="Load" type="Button" parent="Main/Buttons" unique_id=731048714]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Load game"
+
+[node name="Tutorial" type="Button" parent="Main/Buttons" unique_id=462892253]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tutorial"
+
+[node name="Settings" type="Button" parent="Main/Buttons" unique_id=363940271]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings
+"
+
+[node name="About" type="Button" parent="Main/Buttons" unique_id=1342929674]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "About
+"
+
+[node name="Quit" type="Button" parent="Main/Buttons" unique_id=1206295517]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quit
+"
+
+[node name="Modes" type="Control" parent="." unique_id=900193106]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Difficulty" type="Control" parent="Modes" unique_id=268195480]
+anchors_preset = 0
+offset_top = -140.0
+offset_bottom = -140.0
+
+[node name="Header" type="Label" parent="Modes/Difficulty" unique_id=1142975339]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -160.0
+offset_right = 192.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Difficulty"
+horizontal_alignment = 1
+
+[node name="Subheader" type="Label" parent="Modes/Difficulty/Header" unique_id=1785663196]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -6.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Gameplay mode"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Standard" type="Panel" parent="Modes/Difficulty" unique_id=312271961]
+texture_filter = 1
+layout_mode = 0
+offset_left = -392.0
+offset_top = -88.0
+offset_right = -136.0
+offset_bottom = 88.0
+theme = ExtResource("1")
+script = ExtResource("7")
+initial = true
+
+[node name="Fill" type="ColorRect" parent="Modes/Difficulty/Standard" unique_id=1644993558]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Icon" type="TextureRect" parent="Modes/Difficulty/Standard" unique_id=407041213]
+modulate = Color(1, 1, 1, 0.501961)
+texture_filter = 4
+layout_mode = 0
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 136.0
+texture = ExtResource("8")
+expand_mode = 1
+
+[node name="Gradient" type="TextureRect" parent="Modes/Difficulty/Standard" unique_id=615763901]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -176.0
+offset_right = 256.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_cdx8w")
+
+[node name="Name" type="Label" parent="Modes/Difficulty/Standard" unique_id=1943781324]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 14
+text = "Standard"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Modes/Difficulty/Standard" unique_id=1979679371]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 89.0
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "- Random start kit
+- Shelter spawn
+- Starts 10:00 with neutral weather
+- All character vitals 100
+- Permadeath in Vostok"
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="Modes/Difficulty/Standard" unique_id=1987105260]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 136.0
+offset_right = 248.0
+offset_bottom = 168.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_glq1y")
+text = "Select"
+
+[node name="Hint" type="Label" parent="Modes/Difficulty/Standard" unique_id=1115798198]
+modulate = Color(0, 1, 0, 1)
+texture_filter = 4
+layout_mode = 0
+offset_top = -24.0
+offset_right = 256.0
+theme_override_font_sizes/font_size = 10
+text = "Recommended for new players"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Darkness" type="Panel" parent="Modes/Difficulty" unique_id=1779057391]
+texture_filter = 1
+layout_mode = 0
+offset_left = -128.0
+offset_top = -88.0
+offset_right = 128.0
+offset_bottom = 88.0
+theme = ExtResource("1")
+
+[node name="Fill" type="ColorRect" parent="Modes/Difficulty/Darkness" unique_id=2004300230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Icon" type="TextureRect" parent="Modes/Difficulty/Darkness" unique_id=1315512786]
+modulate = Color(1, 1, 1, 0.501961)
+texture_filter = 4
+layout_mode = 0
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 136.0
+texture = ExtResource("9")
+expand_mode = 1
+
+[node name="Gradient" type="TextureRect" parent="Modes/Difficulty/Darkness" unique_id=961159442]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -176.0
+offset_right = 256.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_cdx8w")
+
+[node name="Name" type="Label" parent="Modes/Difficulty/Darkness" unique_id=357299361]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 14
+text = "Darkness"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Modes/Difficulty/Darkness" unique_id=113876474]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 89.0
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "- No start kit
+- Random spawn
+- Random start time & weather
+- Random start vitals
+- Permadeath in Vostok"
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="Modes/Difficulty/Darkness" unique_id=1533099300]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 136.0
+offset_right = 248.0
+offset_bottom = 168.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+disabled = true
+toggle_mode = true
+button_group = SubResource("ButtonGroup_glq1y")
+text = "Available in Early Access"
+
+[node name="Ironman" type="Panel" parent="Modes/Difficulty" unique_id=324298818]
+texture_filter = 1
+layout_mode = 0
+offset_left = 136.0
+offset_top = -88.0
+offset_right = 392.0
+offset_bottom = 88.0
+theme = ExtResource("1")
+
+[node name="Fill" type="ColorRect" parent="Modes/Difficulty/Ironman" unique_id=177134409]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Icon" type="TextureRect" parent="Modes/Difficulty/Ironman" unique_id=1888138999]
+modulate = Color(1, 1, 1, 0.501961)
+texture_filter = 4
+layout_mode = 0
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 136.0
+texture = ExtResource("10")
+expand_mode = 1
+
+[node name="Gradient" type="TextureRect" parent="Modes/Difficulty/Ironman" unique_id=1483421487]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -176.0
+offset_right = 256.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_cdx8w")
+
+[node name="Name" type="Label" parent="Modes/Difficulty/Ironman" unique_id=688804211]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 14
+text = "Ironman"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Modes/Difficulty/Ironman" unique_id=35357242]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 89.0
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "- No start kit
+- Random spawn
+- Random start time & weather
+- Random start vitals
+- Always permadeath"
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="Modes/Difficulty/Ironman" unique_id=1040458837]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 136.0
+offset_right = 248.0
+offset_bottom = 168.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+disabled = true
+toggle_mode = true
+button_group = SubResource("ButtonGroup_glq1y")
+text = "Available in Early Access"
+
+[node name="Season" type="Control" parent="Modes" unique_id=1973950550]
+anchors_preset = 0
+offset_top = 84.0
+offset_bottom = 84.0
+
+[node name="Header" type="Label" parent="Modes/Season" unique_id=631199784]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -120.0
+offset_right = 192.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Season"
+horizontal_alignment = 1
+
+[node name="Subheader" type="Label" parent="Modes/Season/Header" unique_id=1039100468]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -6.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Seasonal mode"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Summer" type="Panel" parent="Modes/Season" unique_id=599732729]
+texture_filter = 1
+layout_mode = 0
+offset_left = -392.0
+offset_top = -48.0
+offset_right = -136.0
+offset_bottom = 88.0
+theme = ExtResource("1")
+script = ExtResource("7")
+initial = true
+
+[node name="Fill" type="ColorRect" parent="Modes/Season/Summer" unique_id=605842361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Icon" type="TextureRect" parent="Modes/Season/Summer" unique_id=1444334443]
+modulate = Color(1, 1, 1, 0.501961)
+texture_filter = 4
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 136.0
+texture = ExtResource("11")
+expand_mode = 1
+
+[node name="Gradient" type="TextureRect" parent="Modes/Season/Summer" unique_id=594484513]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -136.0
+offset_right = 256.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_cdx8w")
+
+[node name="Name" type="Label" parent="Modes/Season/Summer" unique_id=1022932264]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 14
+text = "Summer"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Modes/Season/Summer" unique_id=745148717]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 89.0
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "- Summer (365 days)
+- No winter
+- Day & night cycle (2.4h IRL)"
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="Modes/Season/Summer" unique_id=762513593]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 96.0
+offset_right = 248.0
+offset_bottom = 128.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_dbi2l")
+text = "Select"
+
+[node name="Hint" type="Label" parent="Modes/Season/Summer" unique_id=2113406621]
+modulate = Color(0, 1, 0, 1)
+texture_filter = 4
+layout_mode = 0
+offset_top = -24.0
+offset_right = 256.0
+theme_override_font_sizes/font_size = 10
+text = "Recommended for new players"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Winter" type="Panel" parent="Modes/Season" unique_id=886344811]
+texture_filter = 1
+layout_mode = 0
+offset_left = -128.0
+offset_top = -48.0
+offset_right = 128.0
+offset_bottom = 88.0
+theme = ExtResource("1")
+script = ExtResource("7")
+
+[node name="Fill" type="ColorRect" parent="Modes/Season/Winter" unique_id=561153671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Icon" type="TextureRect" parent="Modes/Season/Winter" unique_id=1677668557]
+modulate = Color(1, 1, 1, 0.501961)
+texture_filter = 4
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 136.0
+texture = ExtResource("12")
+expand_mode = 1
+
+[node name="Gradient" type="TextureRect" parent="Modes/Season/Winter" unique_id=1113764768]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -136.0
+offset_right = 256.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_cdx8w")
+
+[node name="Name" type="Label" parent="Modes/Season/Winter" unique_id=1225530918]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 14
+text = "Winter"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Modes/Season/Winter" unique_id=1238633642]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 89.0
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "- No summer
+- Winter (365 days)
+- Day & night cycle (2.4h IRL)"
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="Modes/Season/Winter" unique_id=1694427365]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 96.0
+offset_right = 248.0
+offset_bottom = 128.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_group = SubResource("ButtonGroup_dbi2l")
+text = "Select"
+
+[node name="Dynamic" type="Panel" parent="Modes/Season" unique_id=1364910088]
+texture_filter = 1
+layout_mode = 0
+offset_left = 136.0
+offset_top = -48.0
+offset_right = 392.0
+offset_bottom = 88.0
+theme = ExtResource("1")
+
+[node name="Fill" type="ColorRect" parent="Modes/Season/Dynamic" unique_id=2098778878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Icon" type="TextureRect" parent="Modes/Season/Dynamic" unique_id=1498517531]
+modulate = Color(1, 1, 1, 0.501961)
+texture_filter = 4
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 136.0
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="Gradient" type="TextureRect" parent="Modes/Season/Dynamic" unique_id=1722601996]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -136.0
+offset_right = 256.0
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_cdx8w")
+
+[node name="Name" type="Label" parent="Modes/Season/Dynamic" unique_id=1253705311]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 14
+text = "Dynamic"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="Modes/Season/Dynamic" unique_id=32667996]
+texture_filter = 4
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 89.0
+theme = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "- Summer / Autumn / Winter / Spring
+- Dynamic season cycle (365 days)
+- Day & night cycle (2.4h IRL)"
+vertical_alignment = 1
+
+[node name="Select" type="Button" parent="Modes/Season/Dynamic" unique_id=338862948]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 96.0
+offset_right = 248.0
+offset_bottom = 128.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+disabled = true
+toggle_mode = true
+button_group = SubResource("ButtonGroup_dbi2l")
+text = "Locked"
+
+[node name="Warning" type="Label" parent="Modes" unique_id=1818339096]
+self_modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = 204.0
+offset_right = 192.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Warning!"
+horizontal_alignment = 1
+
+[node name="Detail" type="Label" parent="Modes/Warning" unique_id=1311789019]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -6.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Existing save files will be deleted"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="GridContainer" parent="Modes" unique_id=1491218691]
+layout_mode = 0
+offset_left = -128.0
+offset_top = 268.0
+offset_right = 128.0
+offset_bottom = 352.0
+
+[node name="Modes_Enter" type="Button" parent="Modes/Buttons" unique_id=1342819983]
+custom_minimum_size = Vector2(256, 40)
+layout_mode = 2
+text = "Enter the Road"
+
+[node name="Modes_Return" type="Button" parent="Modes/Buttons" unique_id=327739041]
+custom_minimum_size = Vector2(256, 40)
+layout_mode = 2
+text = "← Return"
+
+[node name="About" type="Control" parent="." unique_id=296296428]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game" type="Label" parent="About" unique_id=1892643737]
+layout_mode = 0
+offset_left = -256.0
+offset_top = -188.0
+offset_right = 256.0
+offset_bottom = -156.0
+theme_override_font_sizes/font_size = 20
+text = "Road to Vostok"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="About/Game" unique_id=599042053]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Road to Vostok is a hardcore single-player survival game 
+set in a post-apocalyptic border zone between Finland and Russia"
+horizontal_alignment = 1
+
+[node name="Developer" type="Label" parent="About" unique_id=2047311419]
+layout_mode = 0
+offset_left = -256.0
+offset_top = -84.0
+offset_right = 256.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Developer"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="About/Developer" unique_id=1877874887]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Antti / Road to Vostok Ltd."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Country" type="Label" parent="About" unique_id=1878134789]
+layout_mode = 0
+offset_left = -256.0
+offset_top = 4.0
+offset_right = 256.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 20
+text = "Country of origin"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="About/Country" unique_id=1071260401]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Finland"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Founding" type="Label" parent="About" unique_id=2076139329]
+layout_mode = 0
+offset_left = -256.0
+offset_top = 92.0
+offset_right = 256.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 20
+text = "Founding date"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="About/Founding" unique_id=1503624243]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Feb. 2022"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="About_Return" type="Button" parent="About" unique_id=1908499967]
+custom_minimum_size = Vector2(256, 40)
+layout_mode = 0
+offset_left = -128.0
+offset_top = 188.0
+offset_right = 128.0
+offset_bottom = 228.0
+text = "← Return"
+
+[node name="Settings" type="Control" parent="." unique_id=1538414566]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="Settings" unique_id=610266802]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -476.0
+offset_right = 192.0
+offset_bottom = -412.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Subheader" type="Label" parent="Settings/Header" unique_id=1190483174]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -6.0
+offset_right = 192.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UI_Settings" parent="Settings" unique_id=1190858088 instance=ExtResource("13")]
+layout_mode = 1
+scale = Vector2(0.9, 0.9)
+
+[node name="Settings_Return" type="Button" parent="Settings" unique_id=1591782435]
+custom_minimum_size = Vector2(256, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 380.0
+offset_right = 128.0
+offset_bottom = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+text = "← Return"
+
+[node name="Music" type="Control" parent="." unique_id=658973480]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 128.0
+offset_top = -56.0
+offset_right = 128.0
+offset_bottom = -56.0
+grow_vertical = 0
+
+[node name="Header" type="Label" parent="Music" unique_id=1387396245]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -30.0
+offset_right = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Menu Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="GridContainer" parent="Music" unique_id=2085357923]
+layout_mode = 0
+offset_left = -80.0
+offset_right = 80.0
+offset_bottom = 22.0
+columns = 2
+
+[node name="Music_Off" type="Button" parent="Music/Buttons" unique_id=560697430]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_akdpe")
+text = "Off
+"
+
+[node name="Music_On" type="Button" parent="Music/Buttons" unique_id=676969840]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_akdpe")
+text = "On
+"
+
+[node name="Copyright" type="Label" parent="." unique_id=1615618777]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -56.0
+offset_right = 384.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+text = "Road to Vostok® is registered trademark of Road to Vostok Ltd. All rights reserved © 2026"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Version" type="Label" parent="." unique_id=982652429]
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -56.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0.1.0.0 [Demo]"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Blocker" type="Panel" parent="." unique_id=2049048251]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+mouse_filter = 2
+
+[connection signal="pressed" from="Main/Buttons/New" to="." method="_on_new_pressed"]
+[connection signal="pressed" from="Main/Buttons/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="Main/Buttons/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="Main/Buttons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Main/Buttons/About" to="." method="_on_about_pressed"]
+[connection signal="pressed" from="Main/Buttons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="Modes/Difficulty/Standard/Select" to="Modes/Difficulty/Standard" method="_on_select_toggled"]
+[connection signal="toggled" from="Modes/Difficulty/Darkness/Select" to="Modes/Difficulty/Darkness" method="_on_select_toggled"]
+[connection signal="toggled" from="Modes/Difficulty/Ironman/Select" to="Modes/Difficulty/Ironman" method="_on_select_toggled"]
+[connection signal="toggled" from="Modes/Season/Summer/Select" to="Modes/Season/Summer" method="_on_select_toggled"]
+[connection signal="toggled" from="Modes/Season/Winter/Select" to="Modes/Season/Winter" method="_on_select_toggled"]
+[connection signal="toggled" from="Modes/Season/Dynamic/Select" to="Modes/Season/Dynamic" method="_on_select_toggled"]
+[connection signal="pressed" from="Modes/Buttons/Modes_Enter" to="." method="_on_modes_enter_pressed"]
+[connection signal="pressed" from="Modes/Buttons/Modes_Return" to="." method="_on_modes_return_pressed"]
+[connection signal="pressed" from="About/About_Return" to="." method="_on_about_return_pressed"]
+[connection signal="pressed" from="Settings/Settings_Return" to="." method="_on_settings_return_pressed"]
+[connection signal="pressed" from="Music/Buttons/Music_Off" to="." method="_on_music_off_pressed"]
+[connection signal="pressed" from="Music/Buttons/Music_On" to="." method="_on_music_on_pressed"]
